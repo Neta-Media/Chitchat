@@ -1,1 +1,1151 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChitChat - Neta Media</title>
+
+<style>
+:root {
+    --navy: #102A43;
+    --green: #35D39A;
+    --deep-green: #147D5A;
+    --white: #ffffff;
+    --background: #F3F7F6;
+    --muted: #82919A;
+    --border: #E5ECE9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--navy);
+}
+
+button, input {
+    font-family: inherit;
+}
+
+.page {
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+}
+
+.page.active {
+    display: flex;
+}
+
+.brand {
+    color: var(--deep-green);
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: inline-flex;
+    width: 45px;
+    height: 45px;
+    background: var(--deep-green);
+    color: white;
+    border-radius: 13px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 330px;
+}
+
+.form {
+    width: 100%;
+    max-width: 380px;
+}
+
+input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--deep-green);
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: var(--deep-green);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 14px;
+}
+
+.secondary {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+}
+
+.link {
+    color: var(--deep-green);
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+footer {
+    position: absolute;
+    bottom: 18px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+footer span {
+    color: var(--deep-green);
+    font-weight: bold;
+}
+
+/* MAIN APP */
+
+.dashboard {
+    display: none;
+    min-height: 100vh;
+    padding: 0;
+    text-align: left;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+.dashboard.active {
+    display: block;
+}
+
+.topbar {
+    background: var(--navy);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(16,42,67,.12);
+}
+
+.top-inner {
+    max-width: 1050px;
+    margin: auto;
+    padding: 13px 18px 0;
+}
+
+.top-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.app-name {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.8px;
+}
+
+.app-name span {
+    color: var(--green);
+}
+
+.top-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.top-action {
+    border: none;
+    background: #24445D;
+    color: white;
+    border-radius: 50%;
+    width: 39px;
+    height: 39px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.search-box {
+    background: #24445D;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    color: white;
+    margin: 0;
+    padding: 12px 0;
+    min-width: 0;
+}
+
+.search-box input::placeholder {
+    color: #B5C7D3;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: space-between;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 5px;
+}
+
+.main-nav::-webkit-scrollbar {
+    display: none;
+}
+
+.nav-item {
+    border: none;
+    background: transparent;
+    color: #C7D6DF;
+    padding: 12px 9px;
+    min-width: 57px;
+    font-size: 12px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+}
+
+.nav-item .nav-icon {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: var(--green);
+    border-bottom-color: var(--green);
+    font-weight: bold;
+}
+
+.feed {
+    max-width: 680px;
+    margin: auto;
+    padding: 19px 13px 45px;
+}
+
+.section-heading {
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.composer, .post-card, .welcome-card {
+    background: white;
+    border-radius: 17px;
+    padding: 16px;
+    margin-bottom: 17px;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 12px rgba(16,42,67,.035);
+}
+
+.composer-top {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.avatar {
+    width: 43px;
+    height: 43px;
+    background: #DDF4EA;
+    color: var(--deep-green);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.composer-input {
+    border: none;
+    background: var(--background);
+    border-radius: 25px;
+    padding: 13px 15px;
+    margin: 0;
+}
+
+.composer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    margin-top: 14px;
+    padding-top: 13px;
+    gap: 7px;
+}
+
+.composer-bottom button {
+    border: none;
+    background: transparent;
+    color: #62766F;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.post-btn {
+    background: var(--deep-green) !important;
+    color: white !important;
+    padding: 9px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.post-author {
+    flex: 1;
+}
+
+.post-author strong {
+    font-size: 14px;
+}
+
+.post-author small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.more {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 22px;
+}
+
+.post-text {
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 13px;
+    color: #334B59;
+}
+
+.post-art {
+    min-height: 205px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #102A43, #147D5A, #35D39A);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    gap: 10px;
+    margin-bottom: 13px;
+}
+
+.post-art strong {
+    font-size: 25px;
+}
+
+.post-art span {
+    font-size: 12px;
+    color: #D8F8EB;
+}
+
+.post-stats {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 4px 0 12px;
+}
+
+.post-actions {
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-around;
+    gap: 5px;
+}
+
+.post-actions button {
+    background: transparent;
+    border: none;
+    color: #64776F;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.post-actions button.liked {
+    color: var(--deep-green);
+    font-weight: bold;
+}
+
+.empty-section {
+    background: white;
+    border-radius: 16px;
+    padding: 35px 20px;
+    text-align: center;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.empty-section strong {
+    display: block;
+    color: var(--navy);
+    margin-bottom: 9px;
+}
+
+.app-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media (min-width: 700px) {
+    .feed {
+        padding-top: 27px;
+    }
+
+    .top-inner {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .search-box {
+        max-width: 400px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section class="page active" id="welcome">
+    <div class="brand">
+        <span class="logo">✦</span>ChitChat
+    </div>
+
+    <h2>Welcome to ChitChat</h2>
+
+    <p class="description">
+        Connect, communicate and grow.
+        Meet people, discover businesses
+        and build meaningful connections.
+    </p>
+
+    <div class="form">
+        <button class="btn" onclick="showPage('signup')">
+            Get Started
+        </button>
+
+        <button class="btn secondary" onclick="showPage('login')">
+            Already have an account? Login
+        </button>
+    </div>
+
+    <footer>By <span>Neta Media</span></footer>
+</section>
+
+
+<!-- SIGNUP PAGE -->
+
+<section class="page" id="signup">
+    <div class="brand">ChitChat</div>
+
+    <h2>Create Account</h2>
+
+    <p class="description">
+        Join ChitChat and start connecting with people.
+    </p>
+
+    <div class="form">
+        <input type="email" id="contact"
+        placeholder="Enter your email address">
+
+        <input type="password" id="signupPassword"
+        placeholder="Create password">
+
+        <button class="btn" onclick="sendVerification()">
+            Create Account
+        </button>
+
+        <p class="link" onclick="showPage('login')">
+            Already registered? Login
+        </p>
+
+        <p class="link" onclick="showPage('welcome')">
+            Back to Welcome
+        </p>
+    </div>
+</section>
+
+
+<!-- PROFILE SETUP PAGE -->
+
+<section class="page" id="profile">
+    <div class="brand">ChitChat</div>
+
+    <h2>Set Up Your Profile</h2>
+
+    <p class="description">
+        Choose your identity on ChitChat.
+    </p>
+
+    <div class="form">
+        <input type="text" id="username"
+        placeholder="Create username">
+
+        <input type="text" id="nickname"
+        placeholder="Choose your nickname">
+
+        <p style="font-size:12px;color:#64748b;margin-bottom:15px">
+            Your username identifies your account.
+            Your nickname is the name people see.
+        </p>
+
+        <button class="btn" onclick="finishProfile()">
+            Enter ChitChat
+        </button>
+    </div>
+</section>
+
+
+<!-- LOGIN PAGE -->
+
+<section class="page" id="login">
+    <div class="brand">ChitChat</div>
+
+    <h2>Welcome Back!</h2>
+
+    <p class="description">
+        Login to continue connecting.
+    </p>
+
+    <div class="form">
+        <input type="email" id="loginContact"
+        placeholder="Email address">
+
+        <input type="password" id="loginPassword"
+        placeholder="Your password">
+
+        <button class="btn" onclick="loginUser()">
+            Login
+        </button>
+
+        <p class="link" onclick="showPage('signup')">
+            Don't have an account? Sign Up
+        </p>
+
+        <p class="link" onclick="showPage('welcome')">
+            Back to Welcome
+        </p>
+    </div>
+</section>
+
+
+<!-- CHITCHAT DASHBOARD -->
+
+<section class="page dashboard" id="dashboard">
+
+    <header class="topbar">
+        <div class="top-inner">
+
+            <div class="top-brand-row">
+                <div class="app-name">
+                    chitchat<span>.</span>
+                </div>
+
+                <div class="top-actions">
+                    <button class="top-action"
+                    onclick="focusSearch()">⌕</button>
+
+                    <button class="top-action"
+                    onclick="alert('Messaging is coming next!')">➤</button>
+
+                    <button class="top-action"
+                    onclick="selectTab('Profile')">◉</button>
+                </div>
+            </div>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="feedSearch"
+                placeholder="Search people, posts and communities..."
+                oninput="searchPosts(this.value)">
+            </div>
+
+            <nav class="main-nav">
+
+                <button class="nav-item active"
+                onclick="selectTab('Discover',this)">
+                    <span class="nav-icon">✧</span>
+                    Discover
+                </button>
+
+                <button class="nav-item"
+                onclick="selectTab('Following',this)">
+                    <span class="nav-icon">♡</span>
+                    Following
+                </button>
+
+                <button class="nav-item"
+                onclick="selectTab('Communities',this)">
+                    <span class="nav-icon">◈</span>
+                    Communities
+                </button>
+
+                <button class="nav-item"
+                onclick="selectTab('Business',this)">
+                    <span class="nav-icon">▦</span>
+                    Business
+                </button>
+
+                <button class="nav-item"
+                onclick="selectTab('Profile',this)">
+                    <span class="nav-icon">◉</span>
+                    Profile
+                </button>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="feed">
+
+        <div class="section-heading">
+            <h2 id="feedHeading">Discover your world.</h2>
+            <p id="feedSubheading">
+                Explore conversations, ideas and people.
+            </p>
+        </div>
+
+
+        <!-- POST COMPOSER -->
+
+        <div class="composer">
+            <div class="composer-top">
+                <div class="avatar" id="composerAvatar">C</div>
+
+                <input class="composer-input"
+                id="postInput"
+                placeholder="Share something with the world..."
+                onkeydown="if(event.key==='Enter') publishPost()">
+            </div>
+
+            <div class="composer-bottom">
+                <button onclick="choosePhoto()">▧ Photo</button>
+                <button onclick="alert('Video posting is coming soon!')">▷ Video</button>
+                <button onclick="alert('More post options coming soon!')">☺ Feeling</button>
+
+                <button class="post-btn" onclick="publishPost()">
+                    Publish
+                </button>
+            </div>
+        </div>
+
+
+        <!-- POSTS FEED -->
+
+        <div id="postsFeed">
+
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">CC</div>
+
+                    <div class="post-author">
+                        <strong>ChitChat Community</strong>
+                        <small>Community spotlight · Just now</small>
+                    </div>
+
+                    <button class="more">···</button>
+                </div>
+
+                <p class="post-text">
+                    Welcome to ChitChat! A new space to share your
+                    ideas, meet amazing people and build meaningful
+                    connections. Your world, your conversations. ✨
+                </p>
+
+                <div class="post-art">
+                    <strong>Connect. Share. Grow.</strong>
+                    <span>Welcome to a new social experience.</span>
+                </div>
+
+                <div class="post-stats">
+                    <span class="like-count">♡ 0 reactions</span>
+                    <span>0 conversations</span>
+                </div>
+
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)">♡ React</button>
+                    <button onclick="commentPost(this)">◯ Discuss</button>
+                    <button onclick="sharePost()">↗ Share</button>
+                </div>
+            </article>
+
+
+            <article class="post-card">
+                <div class="post-header">
+                    <div class="avatar">TC</div>
+
+                    <div class="post-author">
+                        <strong>The Creative Circle</strong>
+                        <small>Creative community · 10 minutes ago</small>
+                    </div>
+
+                    <button class="more">···</button>
+                </div>
+
+                <p class="post-text">
+                    Every great idea starts with a conversation.
+                    Don't be afraid to share yours. What are you
+                    working on today?
+                </p>
+
+                <div class="post-art"
+                style="background:linear-gradient(135deg,#25445D,#526B80,#35D39A)">
+                    <strong>Ideas become reality.</strong>
+                    <span>Let's create something meaningful.</span>
+                </div>
+
+                <div class="post-stats">
+                    <span class="like-count">♡ 0 reactions</span>
+                    <span>0 conversations</span>
+                </div>
+
+                <div class="post-actions">
+                    <button onclick="toggleLike(this)">♡ React</button>
+                    <button onclick="commentPost(this)">◯ Discuss</button>
+                    <button onclick="sharePost()">↗ Share</button>
+                </div>
+            </article>
+
+        </div>
+
+<!-- PROFILE PAGE -->
+
+<section id="profileSection" style="display:none;">
+
+    <div class="welcome-card">
+
+        <div style="text-align:center;">
+
+            <img id="profilePicture"
+            src="https://placehold.co/120x120?text=Profile"
+            style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #DDF4EA;">
+
+            <h2 id="profileName" style="margin-top:12px;">
+                Your Name
+            </h2>
+
+            <p id="profileUsername"
+            style="color:#82919A;margin-bottom:12px;">
+                @yourusername
+            </p>
+
+            <button class="post-btn"
+            onclick="document.getElementById('profilePhotoInput').click()">
+                Change Profile Picture
+            </button>
+
+            <input type="file"
+            id="profilePhotoInput"
+            accept="image/*"
+            onchange="previewProfilePhoto(event)"
+            style="display:none;">
+
+        </div>
+
+        <hr style="margin:20px 0;border:0;border-top:1px solid #E5ECE9;">
+
+        <h3>Personal Information</h3>
+
+        <input id="editFullName"
+        placeholder="Your full name">
+
+        <input id="editUsername"
+        placeholder="Your username">
+
+        <input id="editBio"
+        placeholder="Write something about yourself">
+
+        <button class="btn" onclick="saveProfileDetails()">
+            Save Profile
+        </button>
+
+    </div>
+
+    <div class="welcome-card">
+
+        <h3>Personal Settings</h3>
+
+        <p style="margin:15px 0;">Account Privacy</p>
+
+        <select id="accountPrivacy"
+        style="width:100%;padding:14px;border:1px solid #E5ECE9;border-radius:10px;">
+            <option value="public">Public Account</option>
+            <option value="private">Private Account</option>
+        </select>
+
+        <p style="margin:20px 0 10px;">Notifications</p>
+
+        <label>
+            <input type="checkbox" id="notifications"
+            checked style="width:auto;">
+            Receive notifications
+        </label>
+
+        <button class="btn" style="margin-top:20px;"
+        onclick="savePersonalSettings()">
+            Save Settings
+        </button>
+
+    </div>
+
+</section>
+
+        <div class="app-footer">
+            ChitChat · By Neta Media
+        </div>
+
+    </main>
+</section>
+
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+    window.scrollTo(0, 0);
+}
+
+
+// TEMPORARY SIGNUP - BACKEND CONNECTION COMES NEXT
+
+function sendVerification() {
+    const email = document.getElementById("contact").value.trim();
+    const password = document.getElementById("signupPassword").value;
+
+    if (!email || !password) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must contain at least 8 characters.");
+        return;
+    }
+
+    alert("Signup interface ready. Let's set up your profile.");
+    showPage("profile");
+}
+
+
+// PROFILE SETUP
+
+function finishProfile() {
+    const username = document.getElementById("username").value.trim();
+    const nickname = document.getElementById("nickname").value.trim();
+
+    if (!username || !nickname) {
+        alert("Please enter your username and nickname.");
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        alert("Username must be 3-20 characters and contain only letters, numbers or underscores.");
+        return;
+    }
+
+    document.getElementById("composerAvatar").textContent =
+        nickname.charAt(0).toUpperCase();
+
+    alert("Welcome to ChitChat!");
+    showPage("dashboard");
+}
+
+
+// PERMENENT LOGIN
+
+function loginUser() {
+    const email = document.getElementById("loginContact").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    if (!email || !password) {
+        alert("Please enter your login details.");
+        return;
+    }
+
+    alert("Login preview ready. Real authentication will be connected next.");
+    showPage("dashboard");
+}
+
+
+// NAVIGATION TABS
+
+
+function selectTab(tab, button) {
+    document.querySelectorAll(".nav-item").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        document.querySelectorAll(".nav-item").forEach(item => {
+            if (item.textContent.trim().includes(tab)) {
+                item.classList.add("active");
+            }
+        });
+    }
+
+    const heading = document.getElementById("feedHeading");
+    const subtitle = document.getElementById("feedSubheading");
+    const composer = document.querySelector(".composer");
+    const postsFeed = document.getElementById("postsFeed");
+
+    const sections = {
+        Discover: [
+            "Discover your world.",
+            "Every voice matters. Explore all posts."
+        ],
+        Following: [
+            "Your connections.",
+            "See updates from people you follow."
+        ],
+        Communities: [
+            "Find your people.",
+            "Explore communities and shared interests."
+        ],
+        Business: [
+            "Business space.",
+            "Discover brands, services and businesses."
+        ],
+        Profile: [
+            "Your profile.",
+            "Your ChitChat identity and activity."
+        ]
+    };
+
+    heading.textContent = sections[tab][0];
+    subtitle.textContent = sections[tab][1];
+
+    // Show the composer and posts on Discover
+    if (tab === "Discover") {
+        composer.style.display = "block";
+        postsFeed.style.display = "block";
+    } else {
+        composer.style.display = "none";
+        postsFeed.style.display = "none";
+    }
+}
+
+
+// CREATE A NEW POST
+
+function publishPost() {
+    const input = document.getElementById("postInput");
+    const message = input.value.trim();
+
+    if (!message) {
+        alert("Write something before publishing.");
+        return;
+    }
+
+    const post = document.createElement("article");
+    post.className = "post-card";
+
+    const header = document.createElement("div");
+    header.className = "post-header";
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent =
+        document.getElementById("composerAvatar").textContent;
+
+    const author = document.createElement("div");
+    author.className = "post-author";
+
+    const name = document.createElement("strong");
+    name.textContent = "Your post";
+
+    const time = document.createElement("small");
+    time.textContent = "Just now";
+
+    author.appendChild(name);
+    author.appendChild(time);
+    header.appendChild(avatar);
+    header.appendChild(author);
+
+    const text = document.createElement("p");
+    text.className = "post-text";
+    text.textContent = message;
+
+    const stats = document.createElement("div");
+    stats.className = "post-stats";
+
+    const count = document.createElement("span");
+    count.className = "like-count";
+    count.textContent = "♡ 0 reactions";
+
+    const comments = document.createElement("span");
+    comments.textContent = "0 conversations";
+
+    stats.appendChild(count);
+    stats.appendChild(comments);
+
+    const actions = document.createElement("div");
+    actions.className = "post-actions";
+
+    actions.innerHTML = `
+        <button onclick="toggleLike(this)">♡ React</button>
+        <button onclick="commentPost(this)">◯ Discuss</button>
+        <button onclick="sharePost()">↗ Share</button>
+    `;
+
+    post.appendChild(header);
+    post.appendChild(text);
+    post.appendChild(stats);
+    post.appendChild(actions);
+
+    document.getElementById("postsFeed").prepend(post);
+
+    input.value = "";
+}
+
+
+// LIKE BUTTON
+
+function toggleLike(button) {
+    const card = button.closest(".post-card");
+    const count = card.querySelector(".like-count");
+
+    let number = parseInt(count.textContent.match(/\d+/)[0]);
+
+    if (button.classList.contains("liked")) {
+        number--;
+        button.classList.remove("liked");
+        button.textContent = "♡ React";
+    } else {
+        number++;
+        button.classList.add("liked");
+        button.textContent = "♥ React";
+    }
+
+    count.textContent = "♡ " + number + " reactions";
+}
+
+
+// COMMENT BUTTON
+
+function commentPost(button) {
+    const comment = prompt("Write your comment:");
+
+    if (comment && comment.trim()) {
+        alert("Your comment preview: " + comment);
+    }
+}
+
+
+// SHARE BUTTON
+
+function sharePost() {
+    alert("Sharing will be connected when we build the social features.");
+}
+
+
+// SEARCH
+
+function focusSearch() {
+    document.getElementById("feedSearch").focus();
+}
+
+function searchPosts(value) {
+    const posts = document.querySelectorAll("#postsFeed .post-card");
+    const query = value.toLowerCase();
+
+    posts.forEach(post => {
+        post.style.display =
+            post.textContent.toLowerCase().includes(query)
+            ? "block" : "none";
+    });
+}
+
+
+// PHOTO PREVIEW PLACEHOLDER
+
+function choosePhoto() {
+    alert("Photo uploads are coming next. We'll connect image storage.");
+}
+
+</script>
+
+
+<!-- SUPABASE CONNECTION -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="supabase.js"></script>
+
+</body>
+</html>

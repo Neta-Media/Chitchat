@@ -1,0 +1,289 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F3F7F6;
+    color: #102A43;
+}
+
+.group-header {
+    height: 70px;
+    background: #102A43;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+}
+
+.brand {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand span {
+    color: #35D39A;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+}
+
+.group-container {
+    max-width: 1200px;
+    height: calc(100vh - 100px);
+    margin: 15px auto;
+    background: white;
+    display: flex;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.group-sidebar {
+    width: 35%;
+    min-width: 260px;
+    border-right: 1px solid #e5ece9;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sidebar-heading h2 {
+    font-size: 23px;
+}
+
+.sidebar-heading button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #35D39A;
+    color: #102A43;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+#groupSearch {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce6e2;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 15px;
+}
+
+.group-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px 8px;
+    background: white;
+    border: none;
+    border-bottom: 1px solid #edf1ef;
+    text-align: left;
+    cursor: pointer;
+}
+
+.group-item:hover,
+.group-item.active {
+    background: #effaf5;
+}
+
+.group-avatar {
+    width: 45px;
+    height: 45px;
+    background: #147D5A;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.group-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.group-details span {
+    color: #718096;
+    font-size: 12px;
+}
+
+.group-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.group-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e5ece9;
+}
+
+.group-top > div:nth-child(2) {
+    flex: 1;
+}
+
+.group-top h3 {
+    font-size: 16px;
+}
+
+.group-top small {
+    display: block;
+    color: #718096;
+    margin-top: 5px;
+}
+
+#groupInfoButton {
+    border: 1px solid #35D39A;
+    background: white;
+    color: #147D5A;
+    padding: 9px 13px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.group-messages {
+    flex: 1;
+    padding: 25px;
+    overflow-y: auto;
+    background: #f9fbfa;
+}
+
+.group-date {
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.group-message {
+    max-width: 75%;
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.group-message strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: #147D5A;
+}
+
+.group-message p {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.group-message small {
+    display: block;
+    font-size: 10px;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+.group-message.received {
+    background: white;
+    border: 1px solid #e5ece9;
+    border-top-left-radius: 2px;
+}
+
+.group-message.sent {
+    background: #35D39A;
+    margin-left: auto;
+    border-top-right-radius: 2px;
+}
+
+.group-message-form {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-top: 1px solid #e5ece9;
+}
+
+.group-message-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #dce6e2;
+    border-radius: 25px;
+    outline: none;
+}
+
+.group-message-form button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #147D5A;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 650px) {
+    .group-container {
+        height: calc(100vh - 85px);
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .group-sidebar {
+        width: 100px;
+        min-width: 100px;
+        padding: 10px 5px;
+    }
+
+    .sidebar-heading {
+        justify-content: center;
+    }
+
+    .sidebar-heading h2,
+    #groupSearch,
+    .group-details {
+        display: none;
+    }
+
+    .group-item {
+        justify-content: center;
+    }
+
+    .group-messages {
+        padding: 15px 10px;
+    }
+
+    #groupInfoButton {
+        padding: 7px;
+        font-size: 11px;
+    }
+}

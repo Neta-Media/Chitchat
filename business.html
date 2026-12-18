@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Businesses - ChitChat</title>
+    <link rel="stylesheet" href="business.css">
+</head>
+<body>
+
+<header class="business-header">
+    <a href="index.html" class="brand">
+        chitchat<span>.</span>
+    </a>
+    <a href="chat.html" class="back-link">← Messages</a>
+</header>
+
+<main class="business-container">
+
+    <section class="business-intro">
+        <h1>Discover Businesses</h1>
+        <p>Explore businesses and services on ChitChat.</p>
+
+        <input
+            type="search"
+            id="businessSearch"
+            placeholder="Search businesses..."
+        >
+    </section>
+
+    <section class="popular-section">
+        <h2>Popular Businesses</h2>
+        <p class="section-description">
+            Discover businesses available on ChitChat.
+        </p>
+
+        <div id="businessList">
+
+            <article class="business-card">
+
+                <img
+                    src="neta-media.jpg"
+                    alt="Neta Media logo"
+                    class="business-logo"
+                >
+
+                <div class="business-info">
+                    <span class="business-category">
+                        SOFTWARE & TECHNOLOGY
+                    </span>
+
+                    <h3>Neta Media</h3>
+
+                    <p>
+                        Neta Media is a software development and
+                        technology company focused on building
+                        innovative digital solutions that make
+                        life and business easier.
+
+                        We specialize in website development,
+                        web applications, software engineering,
+                        programming and modern digital experiences.
+                    </p>
+
+                    <button class="view-business">
+                        View Business
+                    </button>
+                </div>
+
+            </article>
+
+        </div>
+
+        <p id="noBusiness" style="display:none;">
+            No businesses found.
+        </p>
+
+    </section>
+
+</main>
+
+<script src="business.js"></script>
+
+</body>
+</html>

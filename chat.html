@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages - ChitChat</title>
+    <link rel="stylesheet" href="chat.css">
+</head>
+
+<body>
+
+<header class="chat-header">
+    <a href="index.html" class="brand">chitchat<span>.</span></a>
+    <a href="index.html" class="back-home">← Home</a>
+</header>
+
+<main class="chat-container">
+
+    <aside class="conversation-panel">
+
+        <div class="conversation-heading">
+            <h2>Messages</h2>
+            <button id="newChatButton">＋</button>
+        </div>
+
+   <a href="group-chat.html" class="group-chat-button">
+    👥 Group Chat
+</a>   
+      <a href="business.html" class="business-search-button">
+    🔍 Search Businesses
+</a>
+        <input type="search" id="searchChats"
+        placeholder="Search conversations...">
+
+        <div id="conversationList">
+
+            <button class="conversation active"
+            data-name="Alex Morgan"
+            data-initials="AM">
+                <div class="chat-avatar">AM</div>
+                <div class="conversation-info">
+                    <strong>Alex Morgan</strong>
+                    <span>Hey! How are you?</span>
+                </div>
+                <small>10:30</small>
+            </button>
+
+            <button class="conversation"
+            data-name="Sarah James"
+            data-initials="SJ">
+                <div class="chat-avatar">SJ</div>
+                <div class="conversation-info">
+                    <strong>Sarah James</strong>
+                    <span>Let's talk later.</span>
+                </div>
+                <small>Yesterday</small>
+            </button>
+
+            <button class="conversation"
+            data-name="Creative Circle"
+            data-initials="CC">
+                <div class="chat-avatar">CC</div>
+                <div class="conversation-info">
+                    <strong>Creative Circle</strong>
+                    <span>Welcome everyone!</span>
+                </div>
+                <small>Yesterday</small>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <section class="message-panel">
+
+        <div class="message-heading">
+
+            <div class="chat-avatar" id="activeAvatar">AM</div>
+
+            <div>
+                <strong id="activeName">Alex Morgan</strong>
+                <small>ChitChat conversation</small>
+            </div>
+
+        </div>
+
+        <div id="messageArea" class="message-area">
+
+            <div class="date-divider">Today</div>
+
+            <div class="message received">
+                <p>Hey! Welcome to ChitChat.</p>
+                <small>10:28 AM</small>
+            </div>
+
+            <div class="message sent">
+                <p>Thank you! Good to be here.</p>
+                <small>10:30 AM</small>
+            </div>
+
+        </div>
+
+        <form id="messageForm" class="message-form">
+
+            <input type="text" id="messageInput"
+            placeholder="Write a message..." autocomplete="off">
+
+            <button type="submit">➤</button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="chat.js"></script>
+
+</body>
+</html>

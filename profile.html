@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - ChitChat</title>
+
+    <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="brand">chitchat<span>.</span></a>
+        <a href="index.html" class="back-button">← Home</a>
+    </header>
+
+    <main class="container">
+
+        <section class="profile-card">
+
+            <div class="cover-photo">
+                <span>My ChitChat Profile</span>
+            </div>
+
+            <div class="profile-details">
+
+                <div class="picture-area">
+                    <img id="profilePicture"
+                    src="https://placehold.co/150x150?text=Profile"
+                    alt="Profile picture">
+
+                    <label for="photoInput" class="photo-button">
+                        Change Photo
+                    </label>
+
+                    <input type="file" id="photoInput"
+                    accept="image/*" hidden>
+                </div>
+
+                <h2 id="displayName">Your Name</h2>
+                <p id="displayUsername">@yourusername</p>
+
+                <p id="displayBio">
+                    Welcome to my ChitChat profile!
+                </p>
+
+                <div class="stats">
+                    <div><strong>0</strong><span>Posts</span></div>
+                    <div><strong>0</strong><span>Followers</span></div>
+                    <div><strong>0</strong><span>Following</span></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="settings-card">
+
+            <h2>Edit Personal Information</h2>
+
+            <form id="profileForm">
+
+                <label for="fullName">Full Name</label>
+                <input id="fullName" type="text"
+                placeholder="Enter your full name">
+
+                <label for="username">Username</label>
+                <input id="username" type="text"
+                placeholder="Choose a username">
+
+                <label for="bio">About Me</label>
+                <textarea id="bio"
+                placeholder="Tell people about yourself"></textarea>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+
+        </section>
+
+        <section class="settings-card">
+
+            <h2>Personal Settings</h2>
+
+            <label for="privacy">Account Privacy</label>
+            <select id="privacy">
+                <option value="public">Public Account</option>
+                <option value="private">Private Account</option>
+            </select>
+
+            <label class="notification-option">
+                <input type="checkbox" id="notifications" checked>
+                Receive notifications
+            </label>
+
+            <button id="saveSettings" type="button">
+                Save Settings
+            </button>
+
+        </section>
+
+        <footer>ChitChat · By Neta Media</footer>
+
+    </main>
+
+    <script src="profile.js"></script>
+
+</body>
+</html>
